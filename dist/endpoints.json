@@ -1,0 +1,375 @@
+{
+    "/x/tweets/search": {
+        "method": "GET",
+        "parameters": [
+            "words | optional | All these words must appear",
+            "phrase | optional | Exact phrase match",
+            "anyWords | optional | Any of these words",
+            "noneWords | optional | Exclude these words",
+            "hashtags | optional | Filter by hashtag",
+            "from | optional | Tweets from this username",
+            "to | optional | Tweets replying to this username",
+            "mentioning | optional | Tweets mentioning this username",
+            "minReplies | optional | Minimum reply count",
+            "minLikes | optional | Minimum like count",
+            "minReposts | optional | Minimum retweet count",
+            "since | optional | Start date (YYYY-MM-DD)",
+            "until | optional | End date (YYYY-MM-DD)",
+            "next_token | optional | Pagination cursor"
+        ]
+    },
+    "/x/tweets/by/id": {
+        "method": "GET",
+        "parameters": [
+            "id | required | Tweet ID"
+        ]
+    },
+    "/x/tweets/user": {
+        "method": "GET",
+        "parameters": [
+            "username | required | Twitter/X username (without @)",
+            "next_token | optional | Pagination cursor"
+        ]
+    },
+    "/x/tweets/replies": {
+        "method": "GET",
+        "parameters": [
+            "id | required | Tweet ID",
+            "next_token | optional | Pagination cursor"
+        ]
+    },
+    "/x/tweets/quote_tweets": {
+        "method": "GET",
+        "parameters": [
+            "id | required | Tweet ID",
+            "next_token | optional | Pagination cursor"
+        ]
+    },
+    "/x/tweets/retweeted_by": {
+        "method": "GET",
+        "parameters": [
+            "id | required | Tweet ID",
+            "next_token | optional | Pagination cursor"
+        ]
+    },
+    "/x/users/search": {
+        "method": "GET",
+        "parameters": [
+            "query | required | Search query",
+            "next_token | optional | Pagination cursor"
+        ]
+    },
+    "/x/users/by/id": {
+        "method": "GET",
+        "parameters": [
+            "id | required | User ID"
+        ]
+    },
+    "/x/users/by/username": {
+        "method": "GET",
+        "parameters": [
+            "username | required | Twitter/X username (without @)"
+        ]
+    },
+    "/x/users/followers": {
+        "method": "GET",
+        "parameters": [
+            "id | required | User ID",
+            "next_token | optional | Pagination cursor"
+        ]
+    },
+    "/x/users/following": {
+        "method": "GET",
+        "parameters": [
+            "id | required | User ID",
+            "next_token | optional | Pagination cursor"
+        ]
+    },
+    "/x/lists/by/id": {
+        "method": "GET",
+        "parameters": [
+            "id | required | List ID"
+        ]
+    },
+    "/api/google-maps/text-search/full": {
+        "method": "POST",
+        "parameters": [
+            "textQuery | required | Search query string",
+            "maxResultCount | optional | Maximum number of results to return",
+            "pageToken | optional | Token for paginating through results"
+        ]
+    },
+    "/api/google-maps/text-search/partial": {
+        "method": "POST",
+        "parameters": [
+            "textQuery | required | Search query string",
+            "maxResultCount | optional | Maximum number of results to return",
+            "pageToken | optional | Token for paginating through results"
+        ]
+    },
+    "/api/google-maps/nearby-search/full": {
+        "method": "POST",
+        "parameters": [
+            "locationRestriction | required | Circle with center (lat/lng) and radius in meters",
+            "maxResultCount | optional | Maximum number of results to return"
+        ]
+    },
+    "/api/google-maps/nearby-search/partial": {
+        "method": "POST",
+        "parameters": [
+            "locationRestriction | required | Circle with center (lat/lng) and radius in meters",
+            "maxResultCount | optional | Maximum number of results to return"
+        ]
+    },
+    "/api/google-maps/place-details/full": {
+        "method": "GET",
+        "parameters": [
+            "placeId | required | Google Place ID for the location"
+        ]
+    },
+    "/api/google-maps/place-details/partial": {
+        "method": "GET",
+        "parameters": [
+            "placeId | required | Google Place ID for the location"
+        ]
+    },
+    "/api/google-maps/solar/building-insights": {
+        "method": "GET",
+        "parameters": [
+            "latitude | required | Latitude of the location",
+            "longitude | required | Longitude of the location",
+            "requiredQuality | optional | Minimum imagery quality (e.g. \"HIGH\")"
+        ]
+    },
+    "/api/google-maps/solar/data-layers": {
+        "method": "GET",
+        "parameters": [
+            "latitude | required | Latitude of the location",
+            "longitude | required | Longitude of the location",
+            "radiusMeters | optional | Radius of the area to cover, in meters",
+            "view | optional | Which layers to return",
+            "requiredQuality | optional | Minimum imagery quality",
+            "pixelSizeMeters | optional | Pixel resolution in meters"
+        ]
+    },
+    "/api/google-maps/solar/rgb-image": {
+        "method": "GET",
+        "parameters": [
+            "id | optional | A GeoTIFF id (alternative to latitude/longitude)",
+            "latitude | optional | Latitude (alternative to id)",
+            "longitude | optional | Longitude (alternative to id)",
+            "layer | optional | Layer to render: rgb, dsm, flux, shade, or mask",
+            "month | optional | Month for monthlyFlux (single or 4x3 grid)",
+            "hour | optional | Hour for hourlyShade (single or 6x4 grid)",
+            "format | optional | Output image format (PNG or JPEG)"
+        ]
+    },
+    "/api/google-maps/aerial-view/lookup-video": {
+        "method": "GET",
+        "parameters": [
+            "address | optional | Address to look up (alternative to videoId)",
+            "videoId | optional | Video ID returned from a render request"
+        ]
+    },
+    "/api/google-maps/aerial-view/render-video": {
+        "method": "POST",
+        "parameters": [
+            "address | required | Address to render an aerial flyover for"
+        ]
+    },
+    "/api/fullenrich/people-search": {
+        "method": "POST",
+        "parameters": [
+            "current_company_domains | optional | Array of { value } company domains, e.g. [{ \"value\": \"stripe.com\" }]",
+            "current_position_seniority_level | optional | Array of { value } seniority enums (C-level, VP, Head, Founder) — prefer over titles for population queries",
+            "current_position_titles | optional | Array of { value } exact titles — far fewer results than seniority",
+            "person_locations | optional | Array of { value } locations — pair with a company domain, location alone is very broad",
+            "limit | optional | Max people to return (default 3, flat price regardless)",
+            "search_after | optional | Cursor token from metadata.search_after for pagination"
+        ]
+    },
+    "/api/fullenrich/company-search": {
+        "method": "POST",
+        "parameters": [
+            "names | optional | Array of { value } legal entity names (e.g. Anysphere, not Cursor)",
+            "industries | optional | Array of { value } FullEnrich industry enum strings (e.g. Software Development)",
+            "headquarters_locations | optional | Array of { value } HQ locations (e.g. United States)",
+            "headcounts | optional | Array of { min?, max? } employee-count ranges",
+            "limit | optional | Max companies to return (default 3)",
+            "search_after | optional | Cursor token from metadata.search_after for pagination"
+        ]
+    },
+    "/api/pdl/people-enrich": {
+        "method": "POST",
+        "parameters": [
+            "email | optional | Email address — highest-reliability input; prefer when known",
+            "profile | optional | LinkedIn or other social profile URL",
+            "first_name | optional | First name (pair with last_name + company_name or company_domain)",
+            "last_name | optional | Last name",
+            "company_name | optional | Company name (with first_name + last_name)",
+            "company_domain | optional | Company domain (with first_name + last_name)"
+        ]
+    },
+    "/api/companyenrich/org-enrich": {
+        "method": "POST",
+        "parameters": [
+            "domain | required | Company website domain (e.g. \"stripe.com\")",
+            "expand | optional | Optional workforce breakdown (costs extra upstream credits)"
+        ]
+    },
+    "/api/companyenrich/properties-enrich": {
+        "method": "POST",
+        "parameters": [
+            "name | optional | Company name (best-match disambiguation)",
+            "linkedinUrl | optional | LinkedIn company page URL",
+            "twitterUrl | optional | Twitter/X company URL",
+            "facebookUrl | optional | Facebook company URL",
+            "instagramUrl | optional | Instagram company URL",
+            "expand | optional | Optional workforce breakdown (costs extra upstream credits)"
+        ]
+    },
+    "/api/minerva/resolve": {
+        "method": "POST",
+        "parameters": [
+            "records | required | Array of person records to resolve (max 1000 per request)",
+            "match_condition_fields | optional | Fields that must be present for a match (e.g. \"minerva_pid\", \"linkedin_url\")"
+        ]
+    },
+    "/api/minerva/enrich": {
+        "method": "POST",
+        "parameters": [
+            "records | required | Array of person records to enrich (max 500 per request)",
+            "match_condition_fields | optional | Fields that must be present for a match",
+            "return_fields | optional | Fields to return beyond base fields (omit to return all)"
+        ]
+    },
+    "/api/minerva/validate-emails": {
+        "method": "POST",
+        "parameters": [
+            "records | required | Array of email address strings to validate (max 2000 per request)"
+        ]
+    },
+    "/api/exa/search": {
+        "method": "POST",
+        "parameters": [
+            "query | required | Search query",
+            "numResults | optional | Number of results (up to 100)",
+            "category | optional | Filter by type: company, research paper, news, pdf, github, tweet, personal site, linkedin profile, financial report"
+        ]
+    },
+    "/api/exa/find-similar": {
+        "method": "POST",
+        "parameters": [
+            "url | required | URL to find similar pages for",
+            "numResults | optional | Number of results to return"
+        ]
+    },
+    "/api/exa/contents": {
+        "method": "POST",
+        "parameters": [
+            "urls | required | Array of URLs to extract content from"
+        ]
+    },
+    "/api/exa/answer": {
+        "method": "POST",
+        "parameters": [
+            "query | required | Question to answer"
+        ]
+    },
+    "/api/firecrawl/scrape": {
+        "method": "POST",
+        "parameters": [
+            "url | required | URL of the page to scrape"
+        ]
+    },
+    "/api/firecrawl/search": {
+        "method": "POST",
+        "parameters": [
+            "query | required | Search query",
+            "limit | optional | Maximum number of results to return"
+        ]
+    },
+    "/api/serper/news": {
+        "method": "POST",
+        "parameters": [
+            "q | required | Search query",
+            "num | optional | Number of results to return",
+            "gl | optional | Country code for localized results (e.g. \"us\")",
+            "hl | optional | Language code (e.g. \"en\")"
+        ]
+    },
+    "/api/serper/shopping": {
+        "method": "POST",
+        "parameters": [
+            "q | required | Product search query",
+            "num | optional | Number of results to return",
+            "gl | optional | Country code for localized results",
+            "hl | optional | Language code"
+        ]
+    },
+    "/api/serper/images": {
+        "method": "POST",
+        "parameters": [
+            "q | required | Search query",
+            "num | optional | Number of results to return",
+            "gl | optional | Country code for localized results (e.g. \"us\")",
+            "hl | optional | Language code (e.g. \"en\")",
+            "location | optional | Location (e.g. \"New York, NY\")"
+        ]
+    },
+    "/api/serper/people-image-search": {
+        "method": "POST",
+        "parameters": [
+            "q | required | Exact-name + company/context query, e.g. '\"Jane Doe\" \"Acme\" headshot'",
+            "num | optional | Number of results to return",
+            "gl | optional | Country code for localized results",
+            "hl | optional | Language code",
+            "location | optional | Location (e.g. \"New York, NY\")"
+        ]
+    },
+    "/api/serper/lens": {
+        "method": "POST",
+        "parameters": [
+            "url | required | Public URL of the image to reverse-search",
+            "gl | optional | Country code for localized results",
+            "hl | optional | Language code"
+        ]
+    },
+    "/api/reddit/search": {
+        "method": "POST",
+        "parameters": [
+            "query | required | Search query",
+            "sort | optional | Sort order: relevance, hot, top, new, comments",
+            "timeframe | optional | Time filter: hour, day, week, month, year, all",
+            "maxResults | optional | Maximum number of posts to return"
+        ]
+    },
+    "/api/reddit/post-comments": {
+        "method": "POST",
+        "parameters": [
+            "url | required | Reddit post permalink URL"
+        ]
+    },
+    "/api/whitepages/person-search": {
+        "method": "POST",
+        "parameters": [
+            "first_name | required | First name of the person",
+            "last_name | required | Last name of the person",
+            "state_code | required | 2-letter US state abbreviation (e.g. \"CA\")"
+        ]
+    },
+    "/api/whitepages/property-search": {
+        "method": "POST",
+        "parameters": [
+            "street | required | Street address (e.g. \"123 Main St\")",
+            "city | required | City name",
+            "state_code | required | 2-letter US state abbreviation (e.g. \"CA\")"
+        ]
+    },
+    "/api/hunter/email-verifier": {
+        "method": "POST",
+        "parameters": [
+            "email | required | Email address to verify"
+        ]
+    }
+}

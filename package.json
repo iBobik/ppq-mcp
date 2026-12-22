@@ -1,0 +1,29 @@
+{
+  "name": "ppq-mcp",
+  "version": "0.1.0",
+  "description": "Unofficial PayPerQ MCP server for media generation and data enrichment",
+  "type": "module",
+  "bin": {
+    "ppq-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22.13"
+  },
+  "license": "MIT",
+  "scripts": {
+    "build": "tsc",
+    "test": "npm run build && vitest run"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "zod": "^4.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "typescript": "^5.9",
+    "vitest": "^4.0"
+  }
+}
